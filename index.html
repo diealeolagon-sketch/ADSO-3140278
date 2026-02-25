@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaX - La Experiencia del Cine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0d1b2a 100%);
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animaciones generales */
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(0, 153, 255, 0.6); }
+            50% { text-shadow: 0 0 40px rgba(0, 153, 255, 1); }
+        }
+
+        @keyframes slideInDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Header y navegación */
+        header {
+            background: rgba(10, 14, 39, 0.98);
+            padding: 15px 0;
+            border-bottom: 3px solid #0099ff;
+            box-shadow: 0 8px 30px rgba(0, 153, 255, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0099ff;
+            text-shadow: 0 0 20px rgba(0, 153, 255, 0.8);
+            animation: glow 3s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #0099ff;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #0099ff;
+            text-shadow: 0 0 15px rgba(0, 153, 255, 0.9);
+        }
+
+        /* Hero Principal */
+        .hero {
+            height: 700px;
+            background: linear-gradient(135deg, rgba(0, 153, 255, 0.1) 0%, rgba(0, 0, 0, 0.7) 50%, rgba(20, 30, 80, 0.3) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><rect fill="%23001a33" width="1200" height="700"/></svg>');
+            background-size: cover;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 153, 255, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 200, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: slideInUp 0.8s ease-out 0.3s both;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 40px rgba(0, 153, 255, 0.9);
+            animation: glow 3s ease-in-out infinite;
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 26px;
+            margin-bottom: 40px;
+            color: #00d4ff;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0099ff 0%, #0066cc 100%);
+            color: white;
+            padding: 18px 50px;
+            font-size: 18px;
+            border: 2px solid #0099ff;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 30px rgba(0, 153, 255, 0.6);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 60px rgba(0, 153, 255, 1);
+            background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+        }
+
+        /* Sección Película Destacada */
+        .featured-movie {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .featured-container {
+            background: linear-gradient(135deg, rgba(0, 153, 255, 0.15) 0%, rgba(0, 100, 200, 0.1) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 153, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 153, 255, 0.2);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .featured-poster {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #0099ff, #001a33);
+            border-radius: 15px;
+            font-size: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 40px rgba(0, 153, 255, 0.4);
+            transition: all 0.4s ease;
+        }
+
+        .featured-image:hover {
+            transform: scale(1.05) rotateZ(2deg);
+            box-shadow: 0 20px 60px rgba(0, 153, 255, 0.6);
+        }
+
+        .featured-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-info h2 {
+            font-size: 52px;
+            color: #00d4ff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 153, 255, 0.5);
+        }
+
+        .featured-info p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #b0b0b0;
+            margin-bottom: 25px;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            font-size: 15px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0099ff;
+        }
+
+        .rating-stars {
+            color: #ffd700;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+        /* sección de películas en cartelera */
+        .movies-section {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            margin-bottom: 60px;
+            text-align: center;
+            color: #0099ff;
+            text-shadow: 0 0 20px rgba(0, 153, 255, 0.5);
+            position: relative;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #0099ff, transparent);
+            margin: 20px auto 0;
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .movie-card {
+            background: rgba(20, 30, 50, 0.6);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 153, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .movie-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 153, 255, 0.2) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+            border-radius: 15px;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 153, 255, 0.6);
+            border-color: #0099ff;
+        }
+
+        .movie-card:hover::before {
+            opacity: 1;
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 320px;
+            background: linear-gradient(135deg, #0099ff, #001a33);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .movie-poster::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        .movie-info {
+            padding: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .movie-info h3 {
+            color: #0099ff;
+            margin-bottom: 12px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .movie-info p {
+            font-size: 14px;
+            color: #b0b0b0;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .rating {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        /* Sección de Próximos Estrenos */
+        .upcoming-section {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 20px;
+        }
+
+        .upcoming-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .upcoming-card {
+            background: rgba(20, 30, 50, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid rgba(255, 200, 0, 0.3);
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .upcoming-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 200, 0, 0.3);
+            border-color: #ffc800;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffc800, #ff9500);
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 15px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .upcoming-card h3 {
+            color: #ffc800;
+            margin-bottom: 10px;
+        }
+
+        .upcoming-date {
+            color: #ff9500;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        /* Sección de Géneros */
+        .categories-section {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 20px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, rgba(0, 153, 255, 0.2), rgba(0, 100, 200, 0.1));
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid rgba(0, 153, 255, 0.3);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            font-size: 40px;
+        }
+
+        .category-card:hover {
+            transform: scale(1.1) rotate(5deg);
+            background: linear-gradient(135deg, rgba(0, 153, 255, 0.5), rgba(0, 200, 255, 0.3));
+            box-shadow: 0 15px 40px rgba(0, 153, 255, 0.4);
+            border-color: #0099ff;
+        }
+
+        .category-name {
+            color: #0099ff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.98);
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 100px;
+            border-top: 3px solid rgba(0, 153, 255, 0.3);
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        footer p {
+            color: #0099ff;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #0099ff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            text-shadow: 0 0 15px rgba(0, 153, 255, 0.8);
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .featured-container {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            nav ul {
+                gap: 20px;
+            }
+
+            .featured-info h2 {
+                font-size: 36px;
+            }
+
+            .featured-meta {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .featured-image {
+                height: 300px;
+                font-size: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🎬 CinemaX</div>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#destacada">Destacada</a></li>
+                <li><a href="#peliculas">Películas</a></li>
+                <li><a href="#proximos">Próximos</a></li>
+                <li><a href="#generos">Géneros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Principal -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>BIENVENIDO A CINEMAХ</h1>
+            <p>Vive la magia del cine como nunca antes</p>
+            <button class="btn-primary">🎫 Comprar Entradas</button>
+        </div>
+    </section>
+
+    <!-- Película Destacada -->
+    <section class="featured-movie" id="destacada">
+        <div class="featured-container">
+            <div class="featured-poster">
+                <div class="featured-image">🍿</div>
+            </div>
+            <div class="featured-info">
+                <h2>Nexo Infinito</h2>
+                <p>Una épica de ciencia ficción que te llevará a los confines del universo. Sigue a un grupo de astronautas en una misión desesperada para salvar la humanidad. Con efectos especiales nunca antes vistos y un elenco internacional de primera categoría, esta película promete ser el evento cinematográfico del año.</p>
+                
+                <div class="featured-meta">
+                    <div class="meta-item">⏱️ 165 minutos</div>
+                    <div class="meta-item">🎬 Sci-Fi</div>
+                    <div class="meta-item">🔞 PG-13</div>
+                    <div class="meta-item">🌍 2026</div>
+                </div>
+                
+                <div class="rating-stars">★★★★★ (4.9/5)</div>
+                
+                <p style="font-size: 14px; color: #999; margin-bottom: 20px;">Disponible ahora en salas IMAX y 4DX</p>
+                
+                <button class="btn-primary">🎫 RESERVAR AHORA</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Películas en Cartelera -->
+    <section class="movies-section" id="peliculas">
+        <h2 class="section-title">Películas en Cartelera</h2>
+        <div class="movies-grid">
+            <div class="movie-card">
+                <div class="movie-poster">🎭</div>
+                <div class="movie-info">
+                    <h3>Épica Aventura</h3>
+                    <p>Acción • 148 min</p>
+                    <span class="rating">★★★★★</span>
+                </div>
+            </div>
+            <div class="movie-card">
+                <div class="movie-poster">🌌</div>
+                <div class="movie-info">
+                    <h3>Viaje Cósmico</h3>
+                    <p>Sci-Fi • 156 min</p>
+                    <span class="rating">★★★★☆</span>
+                </div>
+            </div>
+            <div class="movie-card">
+                <div class="movie-poster">💔</div>
+                <div class="movie-info">
+                    <h3>Corazones Enlazados</h3>
+                    <p>Romance • 128 min</p>
+                    <span class="rating">★★★★★</span>
+                </div>
+            </div>
+            <div class="movie-card">
+                <div class="movie-poster">🎪</div>
+                <div class="movie-info">
+                    <h3>Circo Fantástico</h3>
+                    <p>Fantasía • 132 min</p>
+                    <span class="rating">★★★★☆</span>
+                </div>
+            </div>
+            <div class="movie-card">
+                <div class="movie-poster">🏃</div>
+                <div class="movie-info">
+                    <h3>Persecución Criminal</h3>
+                    <p>Thriller • 110 min</p>
+                    <span class="rating">★★★★☆</span>
+                </div>
+            </div>
+            <div class="movie-card">
+                <div class="movie-poster">👻</div>
+                <div class="movie-info">
+                    <h3>El Espectro Errante</h3>
+                    <p>Terror • 95 min</p>
+                    <span class="rating">★★★☆☆</span>
+                </div>
+            </div>
+            <div class="movie-card">
+                <div class="movie-poster">😂</div>
+                <div class="movie-info">
+                    <h3>Las Aventuras de Bingus</h3>
+                    <p>Comedia • 105 min</p>
+                    <span class="rating">★★★★★</span>
+                </div>
+            </div>
+            <div class="movie-card">
+                <div class="movie-poster">🎨</div>
+                <div class="movie-info">
+                    <h3>Lienzo de Sueños</h3>
+                    <p>Drama • 138 min</p>
+                    <span class="rating">★★★★☆</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Próximos Estrenos -->
+    <section class="upcoming-section" id="proximos">
+        <h2 class="section-title">Próximos Estrenos</h2>
+        <div class="upcoming-grid">
+            <div class="upcoming-card">
+                <span class="coming-soon">PRÓXIMAMENTE</span>
+                <h3>🚀 Marte Conquista</h3>
+                <p>Aventura Espacial</p>
+                <div class="upcoming-date">📅 15 Marzo 2026</div>
+            </div>
+            <div class="upcoming-card">
+                <span class="coming-soon">PRÓXIMAMENTE</span>
+                <h3>⚔️ Reinos en Guerra</h3>
+                <p>Épica Medieval</p>
+                <div class="upcoming-date">📅 22 Marzo 2026</div>
+            </div>
+            <div class="upcoming-card">
+                <span class="coming-soon">PRÓXIMAMENTE</span>
+                <h3>🦖 Era Jurásica</h3>
+                <p>Aventura Prehistórica</p>
+                <div class="upcoming-date">📅 29 Marzo 2026</div>
+            </div>
+            <div class="upcoming-card">
+                <span class="coming-soon">PRÓXIMAMENTE</span>
+                <h3>🎭 El Último Suspiro</h3>
+                <p>Drama Psicológico</p>
+                <div class="upcoming-date">📅 5 Abril 2026</div>
+            </div>
+            <div class="upcoming-card">
+                <span class="coming-soon">PRÓXIMAMENTE</span>
+                <h3>🎸 Noches de Rock</h3>
+                <p>Música y Pasión</p>
+                <div class="upcoming-date">📅 12 Abril 2026</div>
+            </div>
+            <div class="upcoming-card">
+                <span class="coming-soon">PRÓXIMAMENTE</span>
+                <h3>🌊 Profundidades Oscuras</h3>
+                <p>Thriller Submarino</p>
+                <div class="upcoming-date">📅 19 Abril 2026</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Géneros -->
+    <section class="categories-section" id="generos">
+        <h2 class="section-title">Explora por Género</h2>
+        <div class="categories-grid">
+            <div class="category-card">
+                <div>🎬</div>
+                <div class="category-name">Acción</div>
+            </div>
+            <div class="category-card">
+                <div>💕</div>
+                <div class="category-name">Romance</div>
+            </div>
+            <div class="category-card">
+                <div>😂</div>
+                <div class="category-name">Comedia</div>
+            </div>
+            <div class="category-card">
+                <div>🎃</div>
+                <div class="category-name">Terror</div>
+            </div>
+            <div class="category-card">
+                <div>🌌</div>
+                <div class="category-name">Sci-Fi</div>
+            </div>
+            <div class="category-card">
+                <div>🎪</div>
+                <div class="category-name">Fantasía</div>
+            </div>
+            <div class="category-card">
+                <div>🏃‍♂️</div>
+                <div class="category-name">Thriller</div>
+            </div>
+            <div class="category-card">
+                <div>💔</div>
+                <div class="category-name">Drama</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <p>&copy; 2026 CinemaX - La experiencia cinematográfica definitiva</p>
+        <p>📞 +34 900 123 456 | 📧 info@cinemaX.com</p>
+        <div class="footer-links">
+            <a href="javascript:void(0)">Sobre Nosotros</a>
+            <a href="javascript:void(0)">Políticas de Privacidad</a>
+            <a href="javascript:void(0)">Términos de Servicio</a>
+            <a href="javascript:void(0)">Redes Sociales</a>
+            <a href="javascript:void(0)">Newsletter</a>
+            <a href="javascript:void(0)">Empleos</a>
+        </div>
+    </footer>
+</body>
+</html>
