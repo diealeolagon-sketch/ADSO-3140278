@@ -1,0 +1,236 @@
+:root{
+
+    --titulos:rgba(5, 121, 129);
+    --texto:#080808;
+    --textoHovers:rgb(6, 102, 116);
+    --fondosHovers:#088574; 
+    --fondoPagina: #ffffff ;
+}
+
+body{
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background:var(--fondoPagina);
+   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+header{
+    background-color: rgba(5, 121, 129, 0.8);
+    backdrop-filter: blur(10);
+    align-items: center;
+    padding: 20px;
+    
+
+}
+.navInicio{
+    display: flex;
+   justify-content: right;
+   gap: 30px;
+}
+.navInicio #logo{
+    margin-right: 55%;
+    text-decoration: none;
+   color: white;
+   transition: all 300ms ease;
+  
+}
+.navInicio #logo:hover{
+    transform: scale(1.1);
+}
+.enlaces{
+    color: white;
+    text-decoration: none;
+    text-decoration: overline;
+    transition: all 300ms ease;
+}
+.enlaces:hover{
+    text-decoration: none;
+    background-color: white;
+    padding: 10px;
+    color: var(--textoHovers);
+    border-radius: 10px;
+        box-shadow: black 5px 5px 10px;
+
+}
+.hero{
+    background:url(https://wallpapers.com/images/featured/4k-blanco-i308ljad82204626.jpg) no-repeat;
+    padding: 5%;
+    border-bottom: #03453c;
+    box-shadow:#088574 10px 10px 50px;
+   
+}
+.tarjetaHero{
+    text-align: center;
+    margin: 10%;    
+}
+.tarjetaHero h1{
+    color: var(--titulos);
+}
+.tarjetaHero a{
+    color: white;
+    background-color: var(--fondosHovers);
+    border: none;
+    text-decoration: none;
+    border-radius: 20px;
+    padding: 10px;
+    transition: all 300ms ease;
+    margin-top: 20px;
+}
+.tarjetaHero a:hover{
+  text-decoration: none;
+    background-color: white;
+    padding: 10px;
+    color: var(--textoHovers);
+    border-radius: 10px;
+        box-shadow: black 3px 3px 10px;
+
+}
+.cursos{
+    margin-top:3%;
+}
+.titulosSeciones{
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--titulos);
+
+}
+.contenedorTajetas{
+align-items: center;
+display: flex;
+flex-wrap: wrap;
+gap: 30px;
+margin-left:10%;
+padding-top: 3%;
+padding-bottom: 3%;
+}
+.tarjeta {
+    text-align: center;
+    
+    width: 25%;
+    padding: 20px;
+    transition: all 300ms ease;
+}
+.tarjeta:hover{
+border-radius: 50px ;
+box-shadow: #06796a 2px 2px 10px;
+}
+.tarjeta a{
+      color: white;
+    background-color: var(--fondosHovers);
+    border: none;
+    text-decoration: none;
+    border-radius: 10px;
+   padding: 5px 15px 5px 15px;
+    transition: all 300ms ease;
+    
+}
+.tarjeta a:hover{
+    text-decoration: none;
+    background-color: white;
+    padding: 5px 20px 5px 20px;
+    color: var(--textoHovers);
+    border-radius: 10px;
+    box-shadow: black 3px 3px 10px;
+
+}
+.tarjeta img{
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+/*Estilos formulario*/
+.form-contacto {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px;
+}
+#contacto h1{
+    text-transform: uppercase;
+    text-align: center;
+    color: #03453c;
+}
+
+.fila {
+  display: flex;
+  gap: 12px;
+}
+
+.fila input {
+  flex: 1; /* ambos ocupan el mismo ancho */
+}
+
+input, textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.form-contacto button{
+    color: white;
+    background-color: var(--fondosHovers);
+    border: none;
+    text-decoration: none;
+    border-radius: 20px;
+    padding: 10px;
+    transition: all 300ms ease;
+    margin-top: 20px;
+}
+.form-contacto button:hover{
+     text-decoration: none;
+    background-color: white;
+    padding: 10px;
+    color: var(--textoHovers);
+    border-radius: 10px;
+        box-shadow: black 3px 3px 10px;
+}
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.footer {
+  background: linear-gradient(135deg, #005d6d, #01727e);
+  padding: 40px 20px;
+  text-align: center;
+  color: #ffffff;
+  border-top: 1px solid rgb(1, 121, 158);
+  box-shadow: 5px 5px 100px rgb(3, 179, 210);
+}
+
+.footer p {
+  margin-bottom: 20px;
+  font-size: 14px;
+  opacity: 0.7;
+  letter-spacing: 0.5px;
+}
+
+.footer a {
+  display: inline-block;
+  margin: 0 12px;
+  padding: 8px 16px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 14px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.05);
+  transition: all 0.3s ease;
+}
+
+.footer a:hover {
+    text-decoration: none;
+    background-color: white;
+    padding: 10px;
+    color: var(--textoHovers);
+    border-radius: 10px;
+        box-shadow: black 3px 3px 10px;
+}
+html{
+    scroll-behavior:smooth ;
+}
+
+
+
+
